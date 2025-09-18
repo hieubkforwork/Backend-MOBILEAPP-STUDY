@@ -3,10 +3,14 @@ import "dotenv/config"
 import ratelimiter from "./middleware/rateLimit.js"
 import router from "./route/route.js"
 import { initDB } from "./controller/control.js"
-
+import job from "./config/cron.js"
 const app = express()  
 const PORT = process.env.PORT || 5001
 console.log("my port: ", process.env.PORT)
+
+process.env.NODE_ENV
+//Scheduler
+if(process.env.NODE_ENV === "production") job.start()
 
 //Middleware
 app.use(ratelimiter)

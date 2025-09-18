@@ -72,7 +72,7 @@ const controlDelete = async (req,res) =>
 
 const controlHome = async (req,res) => 
 {
-  res.send("Home")
+  res.status(200).json({message:"OK"})
 }
 
 const controlSummary = async (req,res) =>
@@ -96,7 +96,7 @@ const controlSummary = async (req,res) =>
         WHERE user_id = ${idnum} AND amount < 0
     `
   res.status(200).json({
-    "balance": total[0].total,
+    "total": total[0].total,
     "income" : income[0].income,
     "outcome": outcome[0].outcome
   })
